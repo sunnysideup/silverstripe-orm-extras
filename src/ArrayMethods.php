@@ -54,12 +54,9 @@ class ArrayMethods
      */
     protected static function get_stage()
     {
-        $stage = '';
-
         if ('Live' === Versioned::get_stage()) {
-            $stage = '_Live';
+            return '_Live';
         }
-
-        return $stage;
+        return '';
     }
 }
