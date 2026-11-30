@@ -40,7 +40,7 @@ class ArrayMethods
         $dataClasses = ClassInfo::dataClassesFor($className);
         $table = DataObject::getSchema()->tableName(array_shift($dataClasses));
         foreach ($ids as $id) {
-            $ifStatement .= ' WHEN "' . $table . $stage . sprintf('"."ID" = %s THEN %d', $id, $count);
+            $ifStatement .= ' WHEN "' . $table . $stage . sprintf('"."ID" = %d THEN %d', (int) $id, $count);
             ++$count;
         }
 
@@ -54,12 +54,9 @@ class ArrayMethods
      */
     protected static function get_stage()
     {
-        $stage = '';
-
         if ('Live' === Versioned::get_stage()) {
-            $stage = '_Live';
+            return '_Live';
         }
-
-        return $stage;
+        return '';
     }
 }
